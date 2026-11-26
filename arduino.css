@@ -1,0 +1,220 @@
+/* Arduino workbench and guided lessons. Built on the shared site-ui.css tokens:
+   white surfaces, graphite ink, copper accent, 7px controls, 12px panels. */
+.arduino-page,.arduino-page *,.arduino-page *::before,.arduino-page *::after{box-sizing:border-box}
+.arduino-page{margin:0;background:var(--ee-canvas)}
+.arduino-page .muted{font-size:12px;color:var(--ee-muted)}
+.arduino-page .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Layout: lesson index · bench · sketch */
+.arduino-page main.arduino-workspace{display:grid;grid-template-columns:var(--ee-sidebar) minmax(0,1fr) 360px;height:calc(100dvh - var(--ee-header));min-height:620px}
+.arduino-page.no-code main.arduino-workspace{grid-template-columns:var(--ee-sidebar) minmax(0,1fr)}
+.arduino-page aside.components-panel{order:0}.arduino-page #viewer{order:1}.arduino-page aside.code-panel{order:2}
+.arduino-page.no-code aside.code-panel{display:none}
+.arduino-page.lesson-mode .free-only{display:none!important}
+.arduino-page:not(.lesson-mode) .lesson-only{display:none!important}
+.arduino-page.no-serial .serial-block{display:none}
+
+/* Buttons and inputs (site vocabulary) */
+.arduino-page :where(aside,#viewer) :where(button,select,.file-button){min-height:36px;padding:7px 11px;border:1px solid var(--ee-line);border-radius:7px;background:#f8fafb;color:#405865;font-size:12px;line-height:1.3;cursor:pointer}
+.arduino-page :where(aside,#viewer) :where(button,.file-button):hover{background:#eef3f5;color:var(--ee-ink)}
+.arduino-page :where(aside,#viewer) :where(button):disabled{opacity:.48;cursor:default}
+.arduino-page :where(aside,#viewer) :where(button)[aria-pressed=true]{background:var(--ee-accent-soft);border-color:#cfad98;color:var(--ee-accent)}
+.arduino-page :where(aside,#viewer) button.primary{background:var(--ee-accent);border-color:var(--ee-accent);color:#fff;font-weight:600}
+.arduino-page :where(aside,#viewer) button.primary:hover{background:#7d3f22}
+.arduino-page :where(aside,#viewer) button.primary:disabled{background:#e6d3c8;border-color:#e6d3c8;color:#6b4a3a;opacity:1}
+.arduino-page input[type=range]{accent-color:var(--ee-accent)}
+
+/* Left index */
+.arduino-page aside.components-panel{display:flex;flex-direction:column;overflow:auto;padding:22px 20px 18px}
+.arduino-page aside .intro p{font-size:12px;color:var(--ee-muted);margin:0}
+.arduino-page aside .list-heading{font-size:13px;margin:22px 0 8px}
+.lesson-outline-steps,.roadmap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.arduino-page aside .outline-item{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:8px 9px;border:0;border-radius:7px;background:transparent;color:var(--ee-ink);font-size:13px;line-height:1.35;text-align:left}
+.arduino-page aside .outline-item:hover:not(:disabled){background:#f1f5f7}
+.arduino-page aside .outline-item:disabled{color:#8a9aa4;opacity:1}
+.arduino-page aside .outline-item[aria-current=step]{background:var(--ee-accent-soft);color:var(--ee-accent);font-weight:600}
+.outline-mark{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #c7d4dc;font-size:10px;font-weight:700;color:#fff}
+.is-done .outline-mark{background:#4f8f6a;border-color:#4f8f6a}
+[aria-current=step] .outline-mark{border-color:var(--ee-accent);background:#fff;box-shadow:inset 0 0 0 4px var(--ee-accent)}
+.outline-item small{display:block;font-size:11px;font-weight:400;color:var(--ee-muted)}
+.roadmap-unit{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ee-muted);margin:12px 9px 4px}
+.outline-badge{margin-left:auto;font-size:10px;font-weight:600;color:var(--ee-muted);white-space:nowrap}
+.is-done .outline-badge{color:#2f7a4c}
+.arduino-page aside :is(.outline-free,.outline-summary){margin-top:16px;width:100%}
+.arduino-page aside .outline-summary+.outline-restart{margin-top:6px}
+.free-build #free-lessons button{width:100%;margin:16px 0 0}
+.component-add{display:block;width:100%;margin:6px 0;text-align:left}
+.component-add span{display:block;margin-top:3px;font-size:11px;color:var(--ee-muted)}
+.component-item{display:block;width:100%;margin:4px 0;text-align:left}
+#properties{border-top:1px solid var(--ee-line);margin-top:18px;padding-top:8px}
+#properties h2{font-size:15px;margin:10px 0}
+#properties label{display:block;font-size:12px;margin:10px 0}
+#properties input[type=range],#properties select{width:100%}
+.part-actions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.pin-connect{display:flex;gap:5px;align-items:center;margin-top:8px}.pin-connect select{min-width:0;width:100%}
+.insert-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
+.insert-controls select:first-child,.insert-controls button{grid-column:1/-1}
+.workbench-guide{margin-top:16px}.workbench-guide summary{font-size:12px;font-weight:600;cursor:pointer}.workbench-guide p{font-size:12px;color:var(--ee-muted)}
+.scope-note{font-size:10px;line-height:1.5;color:var(--ee-muted);margin-top:18px}
+
+/* Bench */
+.arduino-page #viewer{position:relative;min-width:0;min-height:450px;background:var(--ee-canvas);overflow:hidden}
+.arduino-page #canvas-container{position:absolute;inset:0}
+#canvas-container canvas{display:block;width:100%;height:100%;touch-action:none}
+.bench-tools{position:absolute;top:66px;left:16px;z-index:4;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bench-tools [role=group]{display:flex;gap:4px}
+.bench-tools label{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 9px;border:1px solid var(--ee-line);border-radius:7px;background:#fff;font-size:12px;color:#405865}
+.bench-tools input{width:24px;height:24px;padding:0;border:0;background:none}
+.view-tools{position:absolute;right:16px;bottom:16px;z-index:4;display:flex;gap:6px}
+.arduino-page .view-tools button{background:#fff}
+#connection-status{position:absolute;left:50%;bottom:64px;z-index:4;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;border:1px solid var(--ee-line);border-radius:999px;background:#fff;font-size:12px;color:var(--ee-ink);text-align:center}
+#connection-status:empty{display:none}
+#loading,#viewer-error{position:absolute;top:40%;left:10%;right:10%;text-align:center;color:var(--ee-muted)}
+#viewer-error{background:#fff;padding:20px;border-radius:var(--ee-radius)}
+
+/* Lesson step panel (shared movable Inspector pattern) */
+#lesson-controls.ee-panel{position:absolute;width:var(--ee-control-width);max-width:calc(100% - 24px);max-height:calc(100% - 92px);border:1px solid #c7d4dc;border-radius:var(--ee-radius);background:var(--ee-surface);display:flex;flex-direction:column;overflow:hidden;z-index:6;font-size:13px}
+#lesson-controls .ee-panel-body{padding:14px 16px 16px;overflow:auto;overscroll-behavior:contain;min-height:0}
+#lesson-panel-title{font-weight:600}
+.lesson-step-count{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--ee-accent);margin:0 0 8px}
+.lesson-step-count span{color:var(--ee-muted);font-weight:500;letter-spacing:0}
+.lesson-steps{display:flex;gap:3px;list-style:none;margin:0 0 14px;padding:0}
+.lesson-steps li{flex:1;height:4px;border-radius:3px;background:#dbe3e8}
+.lesson-steps li.is-done{background:#7fae91}
+.lesson-steps li.is-current{background:var(--ee-accent)}
+#lesson-body h2{font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.2px;margin:0 0 8px}
+#lesson-body h2:focus{outline:none}
+.lesson-goal{margin:0 0 12px;padding:8px 10px;border-radius:7px;background:#eef3f6;color:#405865;font-size:12px;line-height:1.5}
+.lesson-why{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ee-muted)}
+.lesson-do{margin:0 0 14px;padding:0;list-style:none;counter-reset:do;display:flex;flex-direction:column;gap:7px}
+.lesson-do li{counter-increment:do;position:relative;padding-left:28px;font-size:13px;line-height:1.5;color:var(--ee-ink)}
+.lesson-do li::before{content:counter(do);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--ee-accent-soft);color:var(--ee-accent);font-size:11px;font-weight:700;display:grid;place-items:center}
+.lesson-control{display:block;margin:0 0 14px;font-size:12px;color:var(--ee-ink)}
+.lesson-control output{float:right;color:var(--ee-accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.lesson-control input{width:100%;margin-top:6px}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.lesson-actions button{flex:1 1 auto}
+.lesson-check{margin:0 0 14px;padding:8px 10px;border-radius:7px;background:#fbf4e6;color:#6a4b12;font-size:12px;font-weight:600;line-height:1.45}
+.lesson-check.is-done{background:#e8f3ec;color:#2b6343}
+.lesson-hint{margin:0 0 14px}
+.lesson-hint summary{font-size:12px;font-weight:600;color:var(--ee-muted);cursor:pointer}
+.lesson-hint p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--ee-muted)}
+.lesson-nav{display:grid;grid-template-columns:1fr 1.5fr;gap:6px;padding-top:12px;border-top:1px solid var(--ee-line)}
+.arduino-page #lesson-controls .lesson-nav button{min-height:38px;font-size:13px}
+
+/* Callouts on the 3D model (site label style) */
+.callout-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.callout{position:absolute;left:0;top:0;--lift:34px}
+.callout-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ee-accent);border:2px solid #fff;box-shadow:0 0 0 3px #934b2940}
+.callout-label{position:absolute;left:0;bottom:var(--lift);transform:translateX(-50%);white-space:nowrap;padding:6px 9px;border:1px solid #c7d4dc;border-radius:6px;background:#ffffffef;color:var(--ee-ink);font-size:11px;line-height:1.4}
+.callout-label b{font-weight:600}
+.callout-label small{display:block;color:var(--ee-muted);font-size:11px}
+.callout-label::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:calc(var(--lift) - 5px);background:#9fb2bd}
+
+/* Sketch panel */
+.arduino-page aside.code-panel{display:flex;flex-direction:column;gap:10px;overflow:auto;padding:22px 18px;background:var(--ee-surface);border-left:1px solid var(--ee-line);border-right:0}
+.code-heading,.serial-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.code-panel h2{font-size:15px;margin:0}
+.code-heading span{font-size:12px;color:var(--ee-muted)}
+.example-picker label{display:block;font-size:12px;margin-bottom:5px}
+.example-row,.run-actions,#serial-form,.project-actions{display:flex;gap:6px}
+.example-row select{width:100%;min-width:0}
+#code{width:100%;height:320px;min-height:180px;resize:vertical;border:1px solid var(--ee-line);border-radius:8px;padding:12px 14px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2;background:#f8fafb;color:var(--ee-ink);white-space:pre;overflow-x:auto}
+#code:focus-visible{outline:3px solid var(--ee-accent);outline-offset:2px}
+#code-note{margin:0}
+.run-actions button{flex:1}
+.run-status{display:flex;justify-content:space-between;margin:0;font-size:12px;color:var(--ee-muted)}
+#run-state{font-weight:600;color:var(--ee-ink)}
+#sim-time{font-variant-numeric:tabular-nums}
+.code-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+#diagnostics{padding:10px;border-radius:7px;background:#f1f5f7;max-height:130px;overflow:auto;color:#405865}
+.lesson-mode #diagnostics:not(.is-error){display:none}
+#diagnostics.is-error{background:#fbeae4;color:#7a2a1a}
+.serial-block{display:flex;flex-direction:column;gap:8px}
+#serial{min-height:110px;max-height:200px;overflow:auto;padding:10px;border-radius:7px;background:#f1f5f7;color:var(--ee-ink)}
+#serial-input{min-width:0;width:100%;border:1px solid var(--ee-line);border-radius:7px;padding:7px 9px}
+.connections summary{font-size:12px;font-weight:600;cursor:pointer}
+.wire-item{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;font-size:11px}
+.project-actions{flex-wrap:wrap}
+.file-button{display:inline-flex;align-items:center;position:relative}
+.file-button input{position:absolute;width:1px;height:1px;opacity:0}
+.file-button:focus-within{outline:3px solid var(--ee-accent)}
+#save-status{margin:0}
+
+/* Responsive */
+@media(max-width:1150px){.arduino-page main.arduino-workspace{grid-template-columns:240px minmax(0,1fr) 320px}.arduino-page.no-code main.arduino-workspace{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:850px){
+.arduino-page main.arduino-workspace,.arduino-page.no-code main.arduino-workspace{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+.arduino-page #viewer{order:1;height:620px}
+.arduino-page aside.components-panel{order:2;border-right:0;border-top:1px solid var(--ee-line)}
+.arduino-page aside.code-panel{order:3;border-left:0;border-top:1px solid var(--ee-line)}
+#lesson-controls.ee-panel{max-height:46%}
+
+}
+@media(max-width:520px){.arduino-page #viewer{height:560px}.view-tools{right:12px;bottom:12px}}
+.ee-panel .ee-panel-header #drag-lesson{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;font-size:12px;font-weight:600;color:var(--ee-ink);cursor:grab;touch-action:none;user-select:none}
+#drag-lesson.dragging{cursor:grabbing}
+#lesson-panel-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1000px){.lesson-mode .view-tools{top:16px;right:16px;bottom:auto}}
+@media(max-width:850px){.view-tools{top:16px;right:16px;bottom:auto}}
+/* Challenge solution viewer */
+.lesson-solution{margin:0 0 14px;padding:10px;border:1px solid var(--ee-line);border-radius:8px;background:#f8fafb}
+.lesson-solution p{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--ee-muted)}
+.lesson-solution pre{margin:0 0 10px;max-height:220px;overflow:auto;padding:10px;border-radius:7px;background:#fff;border:1px solid var(--ee-line);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ee-ink);white-space:pre}
+.lesson-solution button{width:100%}
+.lesson-solution.is-applied{background:#e8f3ec;border-color:#bcd9c6}
+.lesson-solution.is-applied p{color:#2b6343;font-weight:600}
+#code.is-updated{animation:code-updated 1.6s ease-out}
+@keyframes code-updated{0%{box-shadow:0 0 0 3px var(--ee-accent);background:var(--ee-accent-soft)}100%{box-shadow:0 0 0 0 transparent;background:#f8fafb}}
+@media(prefers-reduced-motion:reduce){#code.is-updated{animation:none;outline:3px solid var(--ee-accent)}}
+.arduino-page aside .outline-restart{margin-top:16px;width:100%;background:transparent}
+.arduino-page aside .outline-restart.is-armed{border-color:#cfad98;background:var(--ee-accent-soft);color:var(--ee-accent);font-weight:600}
+.arduino-page aside .outline-restart+.outline-free{margin-top:6px}
+/* Lesson controls: readouts, hold-to-press, checklist */
+.lesson-readout{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;padding:8px 10px;border:1px solid var(--ee-line);border-radius:7px;font-size:12px;color:var(--ee-muted)}
+.lesson-readout output{color:var(--ee-accent);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lesson-control select{display:block;width:100%;margin-top:6px}
+.arduino-page #lesson-controls .lesson-press{min-height:44px;font-size:13px;font-weight:600;touch-action:none;user-select:none}
+.arduino-page #lesson-controls .lesson-press.is-down{background:var(--ee-accent-soft);border-color:#cfad98;color:var(--ee-accent);transform:translateY(1px)}
+.lesson-checklist{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.lesson-checklist li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ee-ink)}
+.lesson-checklist li.is-done{color:#2b6343}
+.lesson-checklist li.is-done .outline-mark{background:#4f8f6a;border-color:#4f8f6a}
+.lesson-checklist li.is-done .outline-mark::after{content:'✓';color:#fff;font-size:10px}
+/* Circuit summary: schematic + 3D + connections */
+.summary-mode #lesson-controls,.summary-mode .view-tools{display:none!important}
+.circuit-summary{position:absolute;z-index:7;top:0;right:0;bottom:0;width:50%;overflow:auto;padding:20px 22px 24px;background:var(--ee-surface);border-left:1px solid var(--ee-line)}
+.summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.summary-head h2{font-size:20px;margin:2px 0 0}
+.summary-schematic{margin:6px 0 14px;padding:8px;border:1px solid var(--ee-line);border-radius:var(--ee-radius);background:#fff}
+.summary-schematic svg{display:block;width:100%;height:auto}
+.summary-schematic .sch-net,.summary-schematic .sch-part{cursor:pointer;transition:stroke .12s}
+.summary-schematic .sch-net:focus{outline:none}
+.summary-schematic .is-hot,.summary-schematic .is-hot line,.summary-schematic .is-hot path,.summary-schematic .is-hot rect,.summary-schematic .is-hot circle{stroke:var(--ee-accent)!important;stroke-width:3.2}
+.summary-schematic .is-hot text{fill:var(--ee-accent)}
+.summary-table-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.summary-table-head h3{font-size:14px;margin:0}
+.summary-table-head span{font-size:12px;color:var(--ee-muted)}
+.summary-connections{list-style:none;margin:8px 0 14px;padding:0;display:flex;flex-direction:column;gap:3px}
+.summary-connections li{display:grid;grid-template-columns:22px 18px 1fr;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;font-size:13px;cursor:pointer}
+.summary-connections li:hover,.summary-connections li.is-hot,.summary-connections li:focus{background:var(--ee-accent-soft);outline:none}
+.summary-connections small{display:block;font-size:11px;color:var(--ee-muted)}
+.summary-status{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;background:#4f8f6a}
+.is-missing .summary-status{background:#c0662f}
+.summary-swatch{width:14px;height:14px;border-radius:4px;border:1px solid #0002}
+.summary-swatch.is-none{background:repeating-linear-gradient(45deg,#e6ecef 0 3px,#fff 3px 6px)}
+.summary-downloads{display:flex;gap:6px}
+.lesson-summary-button{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;font-weight:600}
+.lesson-summary-button small{font-weight:400;color:var(--ee-muted);margin-top:2px}
+@media(max-width:850px){
+.summary-mode #viewer{height:auto!important;display:flex;flex-direction:column}
+.summary-mode #canvas-container{position:relative;height:380px;flex:none}
+.summary-mode .callout-layer{bottom:auto;height:380px}
+.circuit-summary{position:static;width:auto;border-left:0;border-top:1px solid var(--ee-line)}
+}
+/* Click a wire to remove it or move one end */
+.wire-menu{position:absolute;z-index:8;display:flex;flex-direction:column;gap:5px;min-width:210px;max-width:260px;padding:10px;background:var(--ee-surface);border:1px solid #c7d4dc;border-radius:10px;box-shadow:0 10px 26px rgba(24,45,56,.18)}
+.wire-menu[hidden]{display:none}
+.wire-menu p{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--ee-ink)}
+.arduino-page .wire-menu button{width:100%;text-align:left;min-height:34px}
+.arduino-page .wire-menu button.is-danger{color:#9b3417;border-color:#e3c3b6;background:#fbf1ec}

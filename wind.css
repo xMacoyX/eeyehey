@@ -1,0 +1,104 @@
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#25313b;background:#f8fafb;font-synthesis:none}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #b76b42;outline-offset:3px}header{height:70px;display:flex;align-items:center;gap:25px;padding:0 28px;background:white;border-bottom:1px solid #dce3e8}header .brand{font-size:24px;font-weight:650;letter-spacing:-1px}header span{font-size:12px;color:#647784}header>a:last-child{margin-left:auto;font-size:13px}main{display:grid;grid-template-columns:310px 1fr;height:calc(100dvh - 70px)}aside{display:flex;flex-direction:column;padding:25px 22px;background:white;border-right:1px solid #dce3e8;min-height:0}.eyebrow{font-size:10px;letter-spacing:1.1px;color:#8b502f}h1{font-size:29px;line-height:1.12;margin:14px 0;letter-spacing:-.7px}.intro>p:last-child{font-size:12px;color:#627580}h2{font-size:18px;margin:10px 0}.list-heading{display:flex;justify-content:space-between;font-size:12px;margin:22px 0 10px}.list-heading span{color:#82919b}#parts-list{overflow:auto;min-height:100px;flex:1}#parts-list button{width:100%;border:0;border-bottom:1px solid #eef2f4;background:white;text-align:left;padding:11px 8px;font-size:12px;display:flex;gap:10px;align-items:center;min-height:42px}#parts-list button:before{content:'';width:7px;height:7px;background:var(--color);border-radius:50%;flex-shrink:0}#parts-list button[aria-pressed=true]{background:#f5ede6;color:#7c4529}#part-detail{border-top:1px solid #dce3e8;margin-top:14px;padding-top:18px;min-height:155px}#part-detail p{font-size:12px;line-height:1.65;color:#596e7a;margin-bottom:10px}.reference{font-size:10px;color:#647783;line-height:1.6;margin-top:10px}.reference summary{cursor:pointer}.reference a{color:#8b502f;text-decoration:underline}#viewer{position:relative;overflow:hidden;background:#edf1f4;min-width:0}#canvas-container{position:absolute;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.viewer-back{position:absolute;left:20px;top:20px;font-size:12px;background:#ffffffda;padding:9px 13px;border:1px solid #ced8df;border-radius:6px;z-index:2}#view-name{position:absolute;top:62px;left:23px;color:#627580;font-size:11px;pointer-events:none}#wind-controls{position:absolute;right:16px;top:20px;width:238px;max-height:calc(100% - 78px);overflow:auto;background:#fffffff0;border:1px solid #ccd7df;border-radius:12px;z-index:3;box-shadow:0 8px 25px #243c4b12}.control-header{display:flex;align-items:center;border-bottom:1px solid #e0e6ea;padding:8px;gap:8px}.control-header button{border:0;background:transparent;font-size:12px;padding:6px;color:#405865}#drag-controls{flex:1;text-align:left;cursor:grab;touch-action:none}#control-body{padding:12px;display:grid;gap:9px}#control-body button,#control-body select{border:1px solid #cbd6dd;background:#f8fafb;color:#405865;border-radius:5px;padding:9px 7px;font-size:11px;min-height:36px}#control-body button:hover{background:#eaf0f3}#control-body button[aria-pressed=true]{background:#e9ddd2;color:#783f24;border-color:#c9ab94}.view-buttons,.options{display:grid;grid-template-columns:1fr 1fr;gap:6px}#control-body label{font-size:11px;margin-top:4px}output{float:right;color:#8b502f}input[type=range]{width:100%;accent-color:#a4643c}.control-note{font-size:10px;color:#71828e;line-height:1.5;margin:0}button:disabled{opacity:.45;cursor:default}.gesture-hint{position:absolute;bottom:14px;left:22px;font-size:10px;color:#647783;pointer-events:none}#labels{position:absolute;inset:0;pointer-events:none}.wind-label{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);font-size:10px;background:#ffffffdc;border:1px solid #bccbd4;color:#405966;border-radius:5px;padding:6px 8px;max-width:170px}#loading,#viewer-error{position:absolute;top:45%;left:20%;background:white;padding:16px;border-radius:8px;font-size:13px}#viewer-error{color:#993929}@media(max-width:850px){main{grid-template-columns:255px 1fr}aside{padding:20px 16px}header span{display:none}#wind-controls{width:210px}.gesture-hint{max-width:220px;line-height:1.5}}@media(max-width:650px){header{height:58px;padding:0 18px}header .brand{font-size:22px}main{height:auto;display:flex;flex-direction:column}#viewer{height:65dvh;min-height:450px;order:0}aside{order:1;height:520px;border:0}.intro{display:none}.list-heading{margin-top:4px}#wind-controls{width:205px;top:12px;right:10px}.viewer-back{top:12px;left:12px}.gesture-hint{font-size:9px;bottom:8px;left:12px}#view-name{left:16px;top:53px}#part-detail{min-height:125px}}
+
+#inspection-controls,#operation-controls{display:grid;gap:9px;min-width:0}.control-modes{display:flex;gap:4px;border-bottom:1px solid #dce3e8;padding-bottom:9px}.control-modes button{flex:1}#control-body [role=tab][aria-selected=true]{background:#405865;color:#fff;border-color:#405865}#wind-controls.operation-mode{width:330px;max-width:calc(100% - 24px)}#operation-controls h2{font-size:17px;margin:2px 0 0}.operation-intro,.operation-explanation{font-size:12px;line-height:1.5;color:#506673;margin:0}.power-figure{margin:6px 0 0}.power-figure svg{display:block;width:100%;overflow:visible;cursor:crosshair;touch-action:none}.power-figure text{font-size:10px;fill:#506673}.curve-grid{stroke:#dce3e8;fill:none;stroke-width:.6}.curve-axis{stroke:#8798a2;fill:none}.curve-threshold{stroke:#8496a1;stroke-dasharray:3 3;fill:none}.reference-curve{stroke:#405865;stroke-width:2.2;fill:none}.curve-speed-line{stroke:#a4643c;stroke-width:1;stroke-dasharray:2 3;fill:none}#curve-point{fill:#a4643c;stroke:#fff;stroke-width:1.5}.power-figure figcaption{display:flex;flex-wrap:wrap;gap:12px;font-size:10px;color:#506673;margin-top:3px}.reference-key:before,.actual-key:before{content:'';display:inline-block;width:12px;height:2px;background:#405865;vertical-align:middle;margin-right:5px}.actual-key:before{width:6px;height:6px;border-radius:50%;background:#a4643c}.operation-output{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}.operation-output strong{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.operation-output span{font-size:11px;color:#8b502f;text-align:right}.operation-explanation{min-height:52px}#operation-inputs{border:0;padding:0;margin:4px 0 0;display:grid;gap:8px;min-width:0}.wind-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#control-body .wind-presets button{font-size:10px;padding:6px 3px;min-height:30px}.input-hint{font-size:10px;line-height:1.45;margin:0;color:#5d737f}.operation-basis{font-size:11px;line-height:1.6;color:#506673}.operation-basis summary{cursor:pointer;padding:4px 0}.operation-basis p{margin:8px 0}.operation-basis a{color:#8b502f;text-decoration:underline}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:650px){#wind-controls.operation-mode{width:290px}#operation-controls h2{font-size:16px}}
+/* Keep panel movement and collapse reachable while the lesson scrolls. */
+#wind-controls .control-header{position:sticky;top:0;background:#fff;z-index:4}
+
+/* The learner controls only the wind; the turbine responds automatically. */
+#wind-controls.operation-mode{width:330px}
+#wind-controls{box-shadow:none;background:#fff;overflow:hidden}
+#control-body{max-height:calc(100dvh - 200px);overflow:auto}
+#control-body .control-modes button{font-size:12px;min-height:40px}
+#operation-controls h2{font-size:23px;line-height:1.2;letter-spacing:-.4px;margin:2px 0}
+.operation-intro,.operation-explanation{font-size:13px;line-height:1.5}
+.wind-inputs{display:grid;gap:8px;padding:12px 0 16px;border-bottom:1px solid #dce3e8;margin-bottom:4px}
+#control-body .wind-inputs label{font-size:14px;font-weight:550;margin-top:4px}
+.wind-inputs input{height:24px;margin:0}
+.wind-inputs label:not(:first-child){margin-top:16px!important}
+.input-hint{font-size:12px;color:#526670}
+.output-caption{font-size:12px;color:#405865;display:flex;justify-content:space-between}
+.output-caption span{font-size:11px;color:#526670}
+.operation-output{margin:0}
+.operation-explanation{min-height:0}
+.chart-heading{font-size:12px;font-weight:600;margin:4px 0 8px;color:#405865}
+.power-figure svg{max-height:145px;cursor:default;touch-action:auto}
+.chart-help{font-size:11px;line-height:1.5;color:#526670;margin:8px 0 0}
+.operation-source{font-size:11px;color:#874822;text-decoration:underline;text-underline-offset:3px}
+#control-body .control-note{color:#526670}
+@media(max-width:1100px){
+ header{height:58px;padding:0 18px}header span{display:none}
+ main{height:auto;display:flex;flex-direction:column}
+ #viewer{height:calc(100dvh - 58px);min-height:690px;order:0}
+ aside{order:1;height:520px;border:0}.intro{display:none}
+ #wind-controls,#wind-controls.operation-mode{width:calc(100% - 24px);max-width:460px;top:auto;bottom:25px;right:12px;max-height:48%}
+ #control-body{max-height:calc(48dvh - 100px);padding:12px}
+ .gesture-hint{bottom:6px}
+ #operation-controls h2{font-size:20px}
+}
+@media(max-width:1100px){
+ #operation-controls>h2,#operation-controls>.operation-intro{display:none}
+ .wind-inputs{padding-top:0;gap:4px}
+ .wind-inputs label:not(:first-child){margin-top:8px!important}
+ .wind-inputs .input-hint{font-size:11px;line-height:1.35}
+}
+
+/* Construction extends the same inspection bench; the model owns the viewport. */
+#wind-controls.construction-mode{width:330px;max-width:calc(100% - 24px)}
+#construction-controls{display:grid;gap:12px;min-width:0}
+#construction-controls h2{font-size:22px;line-height:1.2;letter-spacing:-.4px;margin:0}
+#construction-description{font-size:13px;line-height:1.55;margin:0;color:#506673}
+.construction-heading{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#506673;font-variant-numeric:tabular-nums}
+#control-body .construction-primary,#control-body #construction-simulate{background:#8b502f;border-color:#8b502f;color:#fff;font-size:14px;font-weight:600;min-height:44px}
+#control-body .construction-primary:hover,#control-body #construction-simulate:hover{background:#714126}
+.construction-secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.construction-status{font-size:12px;color:#405865;min-height:18px}
+#construction-progress{width:100%;height:5px;accent-color:#8b502f;border:0}
+#construction-progress::-webkit-progress-bar{background:#e2e8eb;border-radius:3px}
+#construction-progress::-webkit-progress-value{background:#8b502f;border-radius:3px}
+.construction-basis{font-size:11px;line-height:1.55;color:#506673;border-top:1px solid #dce3e8;padding-top:12px}
+.construction-basis summary{cursor:pointer}
+#construction-sequence{list-style:none;margin:0;padding:0;overflow:auto;flex:1;counter-reset:installation}
+#construction-sequence li{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid #eef2f4;font-size:12px;line-height:1.3;color:#506673;counter-increment:installation}
+#construction-sequence li:before{content:counter(installation,decimal-leading-zero);font-variant-numeric:tabular-nums;font-size:11px;min-width:20px;color:#627580}
+#construction-sequence li[aria-current=step]{color:#783f24;background:#f5ede6;font-weight:600}
+#construction-sequence li[data-installed=true]:before{content:'✓';color:#476959;font-size:15px}
+body.constructing #part-detail{display:none}
+body.constructing .list-heading{margin-top:8px}
+@media(max-width:1100px){#wind-controls.construction-mode{width:calc(100% - 24px);max-width:460px;max-height:50%}#construction-controls{gap:8px}#construction-controls h2{font-size:19px}#construction-description{font-size:12px;line-height:1.45}body.constructing aside{height:480px}}
+
+@media(max-width:650px){
+ body.constructing #control-body{max-height:calc(50dvh - 82px)}
+ #construction-controls .construction-heading{order:0}
+ #construction-controls h2{order:1;font-size:18px}
+ #construction-install{order:2}
+ .construction-status{order:3}
+ #construction-progress{order:4}
+ #construction-description{order:5}
+ .construction-secondary{order:6}
+ #construction-simulate{order:2}
+ .construction-basis{order:7}
+ #construction-controls{gap:7px}
+ body.constructing #control-body .control-modes button{padding:7px 3px;font-size:11px;min-height:34px}
+ body.constructing .control-modes{padding-bottom:7px}
+}
+body.constructing #wind-controls.ee-panel{width:330px}
+@media(max-width:1000px){
+ body.constructing #viewer{height:calc(100dvh - 108px);min-height:0}
+ body.constructing #wind-controls.ee-panel{max-height:53%;width:calc(100% - 24px)}
+ body.constructing #wind-controls #control-body{padding:10px;max-height:none}
+ body.constructing #wind-controls .control-modes{gap:4px;margin-bottom:0;padding-bottom:7px}
+}
+
+/* Construction starts directly from the equipment, with a keyboard/touch peer. */
+#construction-workspace{position:absolute;inset:0;pointer-events:none;z-index:4}
+#construction-action-leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#construction-action-leader path{stroke:#8b502f;stroke-width:1.5;fill:none}
+#construction-action-leader circle{stroke:#fff;stroke-width:2;fill:#a45d35}
+#construction-workspace-action{position:absolute;pointer-events:auto;max-width:210px;min-height:44px;padding:10px 14px;border:1px solid #fff;border-radius:7px;background:#8b502f;color:#fff;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:0 3px 10px #25313b26;cursor:pointer}
+#construction-workspace-action:hover{background:#714126}
+#construction-workspace-action:focus-visible{outline:3px solid #25313b;outline-offset:3px}
+#construction-workspace-action:disabled{cursor:default;opacity:.85}
+#construction-workspace-feedback{position:absolute;top:62px;left:12px;max-width:min(290px,calc(100% - 24px));margin:0;padding:9px 12px;border:1px solid #d2b49f;border-radius:7px;background:#fff8f0;color:#683b24;font-size:12px;line-height:1.45}
+
+/* A phase caption follows the mouse; touch and assistive output use the panel. */
+#construction-pointer-phase{position:absolute;z-index:5;pointer-events:none;max-width:calc(100% - 16px);padding:6px 8px;border:1px solid #c9ab94;border-radius:5px;background:#fff8f0;color:#683b24;font:600 11px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;white-space:nowrap}
